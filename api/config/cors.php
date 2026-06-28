@@ -19,9 +19,13 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [config('app.frontend_url'), 'http://127.0.0.1:5173'],
+    'allowed_origins' => [config('app.frontend_url')],
 
-    'allowed_origins_patterns' => [],
+    // Vite picks the next free port when 5173 is taken, so match any port on
+    // localhost/127.0.0.1 in dev rather than chasing specific port numbers.
+    'allowed_origins_patterns' => [
+        '#^http://(localhost|127\.0\.0\.1):\d+$#',
+    ],
 
     'allowed_headers' => ['*'],
 
