@@ -52,6 +52,9 @@ export function Login() {
               error={errors.password?.message}
               {...register('password')}
             />
+            <Link to="/forgot-password" className="-mt-2 self-end text-sm text-slate-500 underline">
+              Forgot password?
+            </Link>
             {loginMutation.isError && (
               <p className="text-sm text-red-600">{getApiErrorMessage(loginMutation.error)}</p>
             )}

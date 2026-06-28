@@ -13,5 +13,9 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
     return <Navigate to="/login" replace />;
   }
 
+  if (!user.email_verified_at) {
+    return <Navigate to="/verify-email" replace />;
+  }
+
   return <>{children}</>;
 }
