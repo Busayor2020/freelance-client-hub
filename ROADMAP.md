@@ -127,8 +127,8 @@ Roughly 3 to 4 weeks part-time, faster full-time. Deploy something live at M0 an
 **M0 — Scaffold (1 to 2 days)**
 Monorepo (Laravel API + Vite React), Tailwind configured, Sanctum SPA auth wired end to end, GitHub Actions skeleton, base app shell (sidebar + topbar layout), and the Tailwind primitives (Button, Card, Badge, Input, Modal). Deploy a hello-world version of both halves immediately.
 
-**M1 — Auth + shell (2 days)**
-Full auth flow (register, login, email verification, password reset, logout), protected React routes, auth state via TanStack Query, and an empty dashboard shell behind the login.
+**M1 — Auth + shell (2 days)** ✅ done
+Full auth flow (register, login, email verification, password reset, logout), protected React routes, auth state via TanStack Query, and an empty dashboard shell behind the login. Email verification is a **hard gate**: unverified users are redirected to `/verify-email` and cannot reach the dashboard until they click the link (decided over a soft reminder banner). Verification/reset links point at the SPA, not the API — see `AppServiceProvider::configureAuthNotificationUrls()`. Locally (`MAIL_MAILER=log`), grab links from `api/storage/logs/laravel.log`.
 
 **M2 — Clients (2 to 3 days)**
 Client model, API Resources, validation, and full CRUD. Frontend: client list (searchable, filter by status), client detail page, create/edit in a modal. Archive instead of hard delete.
